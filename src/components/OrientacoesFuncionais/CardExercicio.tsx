@@ -13,7 +13,7 @@ export function CardExercicio({ item, onAlterarStatus }: {
   const profissional = ['ADMIN', 'PROFISSIONAL_DA_SAUDE'].includes(authService.getUser()?.role ?? '')
   const capa = item.midias.find(m => m.capa)
   const status = { RASCUNHO: 'Rascunho', PUBLICADA: 'Publicada', INATIVA: 'Inativa' }
-  return <article className="flex flex-col overflow-hidden rounded-xl border border-brand-200 border-l-4 border-l-brand-500 bg-white shadow-card">
+  return <article className="flex flex-col overflow-hidden rounded-xl border border-brand-200 bg-white shadow-card">
     <img src={capa?.url || imagemPadrao} alt={capa?.textoAlternativo || ''} className="h-50 w-full bg-surface-100 object-cover" />
     <div className="flex flex-1 flex-col gap-3 p-4">
       <div className="flex flex-wrap items-start justify-between gap-2"><h2 className="font-heading font-bold text-text">{item.nome}</h2>{profissional && <Badge variant="outline">{status[item.status]}</Badge>}</div>
